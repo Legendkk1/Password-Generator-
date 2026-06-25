@@ -68,10 +68,11 @@ MUTED = '#64748b'       # secondary text
 
 root.configure(bg=BG)
 
-base_font = font.nametofont('TkDefaultFont')
-base_font.configure(family='Segoe UI', size=10)
-heading_font = font.Font(family='Segoe UI', size=14, weight='bold')
-button_font = font.Font(family='Segoe UI', size=10)
+label_font = font.Font(family='Segoe UI', size=10)
+heading_font = font.Font(family='Segoe UI', size=16, weight='bold')
+button_font = font.Font(family='Segoe UI', size=11)
+entry_font = font.Font(family='Segoe UI', size=10)
+status_font = font.Font(family='Segoe UI', size=9)
 
 length_var = tk.StringVar(value='12')
 save_var = tk.BooleanVar(value=False)
@@ -83,32 +84,41 @@ card.pack(fill='both', expand=True, padx=20, pady=20)
 root.columnconfigure(0, weight=1)
 root.rowconfigure(0, weight=1)
 
-def resize_fonts(event):
-    new_width = max(360, event.width)
-    base_size = max(9, min(12, round(new_width / 40)))
-    heading_size = max(12, min(18, round(new_width / 28)))
-    button_size = max(9, min(12, round(new_width / 48)))
-    base_font.configure(size=base_size)
-    heading_font.configure(size=heading_size)
+def resize_fonts(event=None):
+    if event is None:
+        new_width = max(360, root.winfo_width() or 460)
+        new_height = max(240, root.winfo_height() or 280)
+    else:
+        new_width = max(360, event.width)
+        new_height = max(240, event.height)
+    base_size = max(10, min(24, int(min(new_width / 28, new_height / 18))))
+    heading_size = max(16, min(32, int(min(new_width / 20, new_height / 14))))
+    button_size = max(10, min(24, int(min(new_width / 26, new_height / 20))))
+    status_size = max(10, min(16, int(min(new_width / 40, new_height / 26))))
+    label_font.configure(size=base_size)
+    entry_font.configure(size=base_size)
     button_font.configure(size=button_size)
+    heading_font.configure(size=heading_size)
+    status_font.configure(size=status_size)
 
 root.bind('<Configure>', resize_fonts)
+root.after(10, resize_fonts)
 
 tk.Label(card, text='PyPassword Generator', bg=CARD, fg=TEXT, font=heading_font).grid(row=0, column=0, columnspan=2, sticky='w')
-tk.Label(card, text='Password length:', bg=CARD, fg=MUTED, font=base_font).grid(row=1, column=0, sticky='w', pady=(8, 0))
-tk.Entry(card, textvariable=length_var, width=6, bg='#fbfdff', bd=1, relief='solid', font=base_font).grid(row=1, column=1, sticky='we', pady=(8, 0), padx=(8, 0))
+tk.Label(card, text='Password length:', bg=CARD, fg=MUTED, font=label_font).grid(row=1, column=0, sticky='w', pady=(8, 0))
+tk.Entry(card, textvariable=length_var, width=6, bg='#fbfdff', bd=1, relief='solid', font=entry_font).grid(row=1, column=1, sticky='we', pady=(8, 0), padx=(8, 0))
 
-tk.Checkbutton(card, text='Save to passwords.txt', variable=save_var, bg=CARD, fg=MUTED, activebackground=CARD, activeforeground=TEXT, selectcolor=CARD, font=base_font).grid(row=2, column=0, columnspan=2, sticky='w', pady=(8, 0))
+tk.Checkbutton(card, text='Save to passwords.txt', variable=save_var, bg=CARD, fg=MUTED, activebackground=CARD, activeforeground=TEXT, selectcolor=CARD, font=label_font).grid(row=2, column=0, columnspan=2, sticky='w', pady=(8, 0))
 
 gen_btn = tk.Button(card, text='Generate', command=on_generate, bg=PRIMARY, fg='white', activebackground=PRIMARY_HOVER, bd=0, padx=10, pady=6, font=button_font)
 gen_btn.grid(row=3, column=0, pady=10, sticky='we', padx=(0, 6))
 copy_btn = tk.Button(card, text='Copy', command=on_copy, bg=ACCENT, fg='white', activebackground='#3b8e3d', bd=0, padx=10, pady=6, font=button_font)
 copy_btn.grid(row=3, column=1, pady=10, sticky='we', padx=(6, 0))
 
-result_entry = tk.Entry(card, textvariable=result_var, bg='#fbfdff', bd=1, relief='solid', state='readonly', font=base_font)
+result_entry = tk.Entry(card, textvariable=result_var, bg='#fbfdff', bd=1, relief='solid', state='readonly', font=entry_font)
 result_entry.grid(row=4, column=0, columnspan=2, sticky='we', pady=(4, 8))
 
-tk.Label(card, textvariable=status_var, bg=CARD, fg=MUTED, font=base_font).grid(row=5, column=0, columnspan=2, sticky='w')
+tk.Label(card, textvariable=status_var, bg=CARD, fg=MUTED, font=status_font).grid(row=5, column=0, columnspan=2, sticky='w')
 
 # Make columns and rows expand evenly
 card.grid_columnconfigure(0, weight=1)
