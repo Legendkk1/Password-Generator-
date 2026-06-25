@@ -2,8 +2,8 @@
 
 
 a = Analysis(
-    ['C:\\Users\\phila\\OneDrive\\Web Design 1\\My first Website\\BOOT strap\\KK-26\\pass_gen\\gui_password_generator.py'],
-    pathex=[],
+    ['gui_password_generator.py'],
+    pathex=['.'],
     binaries=[],
     datas=[],
     hiddenimports=[],
@@ -35,5 +35,5 @@ exe = EXE(
     target_arch=None,
     codesign_identity=None,
     entitlements_file=None,
-    icon=['c:\\Users\\phila\\OneDrive\\Web Design 1\\My first Website\\BOOT strap\\KK-26\\pass_gen\\icon.ico'],
+    icon=['icon.ico'],
 )
